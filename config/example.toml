@@ -1,0 +1,35 @@
+[collector.ctp]
+front_addr = "tcp://182.254.243.31:40011"
+# front_addr = "tcp://trading.openctp.cn:30011"
+broker_id = "9999"
+user_id = ""
+password = ""
+lib_path = "../go2ctp/ctp/lib/v6.7.7_MacOS_20240716/thostmduserapi_se.framework/thostmduserapi_se"
+# lib_path = "/Users/neuron/prj/clang/ctp/lib/openctp/v6_7_7/mac64/thostmduserapi_se.dylib"
+flow_path = "./data/ctp_flow/"
+
+[collector]
+symbols = [
+  "SHFE.rb2610",
+  "SHFE.au2606",
+  "DCE.m2609",
+  "CZCE.SR609",
+  "CFFEX.IF2606",
+]
+
+[collector.persistence]
+enabled = true
+
+[collector.duckdb]
+path = "./data/market.duckdb"
+tick_ring_buffer_size = 20000
+write_batch_size = 100
+write_flush_interval_ms = 500
+
+[server]
+listen_addr = ":7799"
+max_view_width = 10000
+
+[server.tier2]
+enabled = true
+max_symbols = 500

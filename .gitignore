@@ -1,0 +1,37 @@
+# Binaries
+bin/
+*.exe
+
+# DuckDB data
+data/
+*.duckdb
+*.duckdb.wal
+
+# CTP flow files
+ctp_flow/
+
+# Go build cache
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config (keep example.toml)
+config/local.toml
+config/local.json
+
+# Python
+__pycache__/
+*.pyc
+scripts/*.jsonl
